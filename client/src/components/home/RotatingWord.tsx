@@ -1,14 +1,13 @@
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 /**
  * One word at a time, sliding up out of a masked line, on a loop that never ends.
  * It pauses while the word is off screen or the tab is hidden, and picks up again from the
  * next word as soon as it is back in view, so scrolling away and back or leaving the page and
- * returning always finds it moving. It holds still for reduced motion.
+ * returning always finds it moving.
  */
 export default function RotatingWord({ words, className, interval = 1000 }: { words: string[]; className?: string; interval?: number }) {
-  const reduce = useReducedMotion();
   // `step` only ever counts up. Keying each word by its step (not its text) means a word that
   // comes round again never collides with its own copy that is still sliding out.
   const [step, setStep] = useState(0);
@@ -34,7 +33,7 @@ export default function RotatingWord({ words, className, interval = 1000 }: { wo
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
 
-  const running = !reduce && inView && tabVisible && words.length > 1;
+  const running = inView && tabVisible && words.length > 1;
 
   useEffect(() => {
     if (!running) return;

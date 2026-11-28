@@ -18,8 +18,7 @@ export default function HeroHeadline({ lines, className, children, label }: { li
     const root = rootRef.current;
     if (!root) return;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!finePointer || reduced) return;
+        if (!finePointer) return;
 
     const letters = Array.from(root.querySelectorAll<HTMLElement>("[data-letter]"));
     const influence = letters.map(() => 0);

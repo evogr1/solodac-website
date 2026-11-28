@@ -108,10 +108,6 @@ body.menu-open { overflow: hidden; }
 @keyframes menu-sheet-in {
   from { opacity: 0; transform: translateY(-6px); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .menu-sheet { animation: none; }
-}
-
 .success-panel { animation: success-enter 0.42s cubic-bezier(0.23, 1, 0.32, 1) both; }
 @keyframes success-enter {
   from { opacity: 0; transform: translateY(10px); }
@@ -128,10 +124,6 @@ body.menu-open { overflow: hidden; }
 
 @media (max-width: 639px) {
   input, select, textarea { font-size: 16px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
 
 ::selection { background: #ff5a1f; color: #0b0b0c; }
@@ -166,15 +158,6 @@ body.menu-open { overflow: hidden; }
   from { opacity: 0; transform: translateY(0.45em) rotate(5deg); filter: blur(4px); }
   to { opacity: 1; transform: none; filter: none; }
 }
-/* Reduced motion keeps the fade and drops the travel. */
-@keyframes hero-letter-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-letter-in { animation: hero-letter-fade 300ms ease-out both; animation-delay: 0ms !important; }
-}
-
 /* Mouse follower (CursorFollower.tsx): a dot that becomes a ring over clickable things. */
 .cursor-follower {
   position: fixed;
@@ -207,7 +190,3 @@ body.menu-open { overflow: hidden; }
   display: none;
 }
 
-/* Client logo rows: still and hand-scrollable for people who ask for reduced motion. */
-@media (prefers-reduced-motion: reduce) {
-  .client-wall { overflow-x: auto; }
-}

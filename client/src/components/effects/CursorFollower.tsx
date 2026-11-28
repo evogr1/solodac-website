@@ -13,7 +13,6 @@ export default function CursorFollower() {
     const ring = ringRef.current;
     if (!ring) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const position = { x: -100, y: -100 };
     const goal = { x: -100, y: -100 };

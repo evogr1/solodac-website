@@ -60,7 +60,6 @@ export default function ParticleWord({ text = "solodac", className }: { text?: s
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let settings: DotsSettings | null = null;
     let width = 0;
     let height = 0;
@@ -73,14 +72,13 @@ export default function ParticleWord({ text = "solodac", className }: { text?: s
       if (!settings) return;
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      // Reduced motion shows the formed word and holds it.
       const seconds = (now - start) / 1000;
-      const progress = reduced ? (settings.motion.formationEnd + settings.motion.calmEnd) / 2 : (seconds / settings.motion.loopDurationSeconds) % 1;
+      const progress = (seconds / settings.motion.loopDurationSeconds) % 1;
       renderDotsFrame(context, width, height, settings, progress, { includeBackground: false });
     };
     const loop = (now: number) => {
       draw(now);
-      frame = visible && !reduced && !document.hidden ? requestAnimationFrame(loop) : 0;
+      frame = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
     };
     const resume = () => {
       if (!frame && settings && visible && !document.hidden) frame = requestAnimationFrame(loop);

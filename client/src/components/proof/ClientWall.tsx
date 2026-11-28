@@ -83,7 +83,7 @@ function Mark({ client, copy }: { client: Client; copy?: boolean }) {
 /**
  * Two rows of client logos drifting in opposite directions across the full width.
  * Scrolling speeds them up and leans them with the scroll; hovering a row brings it to rest.
- * Pauses off-screen; with reduced motion the rows stand still and scroll by hand.
+ * Pauses off-screen.
  */
 export default function ClientWall({ className, title = "Trusted by brands in India and beyond.", bare }: { className?: string; title?: string; /** Inside another section: no section padding. */ bare?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -91,7 +91,7 @@ export default function ClientWall({ className, title = "Trusted by brands in In
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!section) return;
 
     const tracks = trackRefs.current.filter(Boolean) as HTMLUListElement[];
     const state = tracks.map((track) => ({ track, x: null as number | null, hover: 0, hovered: false }));

@@ -4,7 +4,7 @@ import "lenis/dist/lenis.css";
 let lenis: Lenis | null = null;
 
 export function startSmoothScroll() {
-  if (lenis || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (lenis) return;
   lenis = new Lenis({ duration: 1.1, smoothWheel: true });
   const raf = (time: number) => {
     lenis?.raf(time);

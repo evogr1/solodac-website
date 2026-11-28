@@ -108,7 +108,7 @@ export class GlobePlayer implements NeonGlobe {
   };
 
   private isStill(): boolean {
-    return this.motion === "still" || this.reducedMotion.matches;
+    return this.motion === "still";
   }
 
   private canDraw(): boolean {
