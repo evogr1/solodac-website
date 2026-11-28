@@ -22,7 +22,7 @@ const spread = millionViewReels
 /**
  * Our million-view reels in a row you can swipe or scroll by hand. Left alone it drifts on its own,
  * stops the moment someone touches it, and eases back in after a short rest. The set is drawn three
- * times so the loop has no seam. For people who ask for reduced motion it stays still and scrolls by hand.
+ * times so the loop has no seam.
  */
 export default function ReelWall() {
   const count = spread.length;
@@ -32,7 +32,6 @@ export default function ReelWall() {
   useEffect(() => {
     const el = scroller.current;
     if (!el) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const period = () => el.scrollWidth / COPIES;
     el.scrollLeft = period();
 
@@ -83,7 +82,7 @@ export default function ReelWall() {
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      if (!reduced && !hovering && now >= resumeAt && !el.matches(":focus-within")) {
+      if (!hovering && now >= resumeAt && !el.matches(":focus-within")) {
         // If something else moved the row since our last step, pick up from there instead.
         if (Math.abs(el.scrollLeft - written) >= 1.5) pos = el.scrollLeft;
         ease += (1 - ease) * Math.min(1, dt * 4); // glide back up to speed instead of lurching

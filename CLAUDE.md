@@ -29,9 +29,9 @@ Marketing site for SoloDac (solodac.com): React 19 + Vite + Tailwind v4 + wouter
   - Keep vertical space tight: sections use `py-14 sm:py-20`, not more.
   - The white-then-grey two-part headline is kept only on the home and Katran heroes. Other headings are one plain sentence.
   - Orange is for actions and a few markers, not decoration. The orange mesh glow is on the home hero only.
-  - Every page and section animates in (Reveal, page transition in `App.tsx`); keep the smooth scroll. Animations respect reduced motion.
+  - Every page and section animates in (Reveal, page transition in `App.tsx`); keep the smooth scroll. Animations run for every visitor: the owner chose to ignore the device's reduced-motion setting (29 Nov 2026), because it made the site look static on some laptops. Do not add `prefers-reduced-motion` gates.
 - Design skills live in `.claude/skills/`: design-taste-frontend (taste skill, with `scripts/lint.mjs` and `scripts/inspect.mjs`), impeccable, and Emil Kowalski's motion skills. Use them for any design work. The taste skill's flag on the cream brand colour is known and accepted.
-- Visual effects in `client/src/components/effects/` are adapted from Toolcraft examples (MIT, Pixel Point); the ported renderers live in `client/src/lib/effects/`. Every effect pauses off-screen and respects `prefers-reduced-motion`; cursor effects only run on fine pointers.
+- Visual effects in `client/src/components/effects/` are adapted from Toolcraft examples (MIT, Pixel Point); the ported renderers live in `client/src/lib/effects/`. Every effect pauses off-screen; cursor effects only run on fine pointers.
 - The particle word that forms "solodac" under the About hero (`ParticleWord`) stays. The owner asked for it back after it was removed.
 - Check every change at 1440px and 390px, including the phone menu. Also check iPad (768px portrait, 1194px landscape) with touch on: cursor effects get no mouse there.
 - The build draws every page to real HTML (`client/src/entry-server.tsx`, run by `scripts/prerender-meta.ts`) so crawlers that skip JavaScript read the text. Anything that reads `window` or `document` must sit inside an effect or a handler, never in a component body, or the build fails. The pre-built HTML holds back image addresses on purpose (they would delay the main script); keep that.

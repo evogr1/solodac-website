@@ -57,10 +57,6 @@ const baseValues = {
   "motion.scale": 100,
 };
 
-function prefersReducedMotion() {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 export default function MeshGradient({
   preset = meshPresets.hero,
   className,
@@ -86,7 +82,6 @@ export default function MeshGradient({
       canvas: { size: { height: 0, width: 0 } },
       values: { ...baseValues, ...preset.values, "mesh.colors": preset.colors, "mesh.columns": preset.columns },
     };
-    const reduced = prefersReducedMotion();
     const basePoints = createGridPoints(preset.colors.length, preset.columns);
     const follow = preset.follow;
     const glow = { ...(follow?.rest ?? { x: 0.5, y: 0.5 }) };
@@ -100,15 +95,13 @@ export default function MeshGradient({
 
     const draw = (now: number) => {
       if (!width || !height) return;
-      const progress = reduced ? 0.15 : (now - start) / 1000 / preset.loopSeconds;
+      const progress = (now - start) / 1000 / preset.loopSeconds;
       if (follow) {
         const seconds = (now - start) / 1000;
-        const target = pointer ?? (reduced
-          ? follow.rest
-          : {
-              x: follow.rest.x + follow.wander.x * Math.sin((seconds / 15) * Math.PI * 2),
-              y: follow.rest.y + follow.wander.y * Math.sin((seconds / 11) * Math.PI * 2),
-            });
+        const target = pointer ?? {
+          x: follow.rest.x + follow.wander.x * Math.sin((seconds / 15) * Math.PI * 2),
+          y: follow.rest.y + follow.wander.y * Math.sin((seconds / 11) * Math.PI * 2),
+        };
         // Ease toward the cursor so the glow trails it like liquid.
         glow.x += (target.x - glow.x) * 0.06;
         glow.y += (target.y - glow.y) * 0.06;
@@ -119,10 +112,10 @@ export default function MeshGradient({
     };
     const loop = (now: number) => {
       draw(now);
-      frame = visible && !reduced ? requestAnimationFrame(loop) : 0;
+      frame = visible ? requestAnimationFrame(loop) : 0;
     };
     const resume = () => {
-      if (!frame && visible && !reduced && document.visibilityState === "visible") frame = requestAnimationFrame(loop);
+      if (!frame && visible && document.visibilityState === "visible") frame = requestAnimationFrame(loop);
     };
 
     // Cap the backing size: a soft gradient gains nothing from full retina pixels.

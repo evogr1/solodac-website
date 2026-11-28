@@ -8,7 +8,6 @@ export default function Magnetic({ children, strength = 0.35, reach = 60 }: { ch
     const element = ref.current;
     if (!element) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame = 0;
     const current = { x: 0, y: 0 };

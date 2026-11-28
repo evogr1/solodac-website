@@ -65,8 +65,8 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      {/* Every Framer animation on the site follows the visitor's reduce-motion setting. */}
-      <MotionConfig reducedMotion="user">
+      {/* Owner's call: animations run for every visitor, whatever the device's motion setting. */}
+      <MotionConfig reducedMotion="never">
         <Header />
         <Router />
         <CursorFollower />
