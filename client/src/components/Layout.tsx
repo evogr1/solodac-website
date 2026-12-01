@@ -160,7 +160,7 @@ function Footer() {
         <div>
           <div className="text-[14px] text-paper/55">Company</div>
           <ul className="mt-5 space-y-3 text-sm">
-            {[...nav, { label: "Contact", href: "/contact" }].map((item) => (
+            {[...nav, { label: "Blog", href: "/blog" }, { label: "Contact", href: "/contact" }].map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="text-paper/70 hover:text-paper">{item.label}</Link>
               </li>

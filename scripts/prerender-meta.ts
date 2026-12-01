@@ -5,7 +5,7 @@
 // Cloudflare serves /katran from katran.html, so link previews and crawlers that do not
 // run JavaScript see the right page.
 
-import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { pages, siteUrl, type PageMeta } from "../shared/pages";
@@ -49,7 +49,8 @@ function renderPage(page: PageMeta) {
   html = setTag(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${title}" />`);
   html = setTag(html, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${description}" />`);
   html = setTag(html, /<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${image}" />`);
-  html = setTag(html, /<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${title}" />`);
+  html = setTag(html, /<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${escape(page.imageAlt ?? page.title)}" />`);
+  html = setTag(html, /<meta property="og:type" content="[^"]*" \/>/, `<meta property="og:type" content="${page.ogType ?? "website"}" />`);
   html = setTag(html, /<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title}" />`);
   html = setTag(html, /<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${description}" />`);
   html = setTag(html, /<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${image}" />`);
@@ -58,8 +59,10 @@ function renderPage(page: PageMeta) {
 }
 
 for (const page of pages) {
-  const file = page.path === "/" ? "index.html" : `${page.path.slice(1)}.html`;
-  writeFileSync(path.join(outDir, file), renderPage(page));
+  // /blog/some-post is written to blog/some-post.html, which Cloudflare serves at /blog/some-post.
+  const file = path.join(outDir, page.path === "/" ? "index.html" : `${page.path.slice(1)}.html`);
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, renderPage(page));
 }
 
 // The Worker only sees the old addresses listed in wrangler.jsonc, so the two lists must agree.

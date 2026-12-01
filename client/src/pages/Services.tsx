@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { Link } from "wouter";
 import Layout from "@/components/Layout";
 import Reveal from "@/components/Reveal";
 import ClientWall from "@/components/proof/ClientWall";
@@ -37,6 +38,11 @@ export default function Services() {
               <div className="mt-9">
                 <PrimaryButton href={`/contact?service=${encodeURIComponent(service.enquiry)}`}>Talk to us about this</PrimaryButton>
               </div>
+              {service.guide && (
+                <Link href={service.guide.href} className="mt-6 inline-block text-[15px] text-paper/65 underline underline-offset-[3px] hover:text-paper">
+                  {service.guide.label}
+                </Link>
+              )}
             </Reveal>
             <Reveal delay={0.1}>
               <div className="rounded-2xl bg-ink-2 p-7 sm:p-9">
