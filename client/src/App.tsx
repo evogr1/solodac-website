@@ -7,6 +7,8 @@ import CursorFollower from "./components/effects/CursorFollower";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { Header } from "./components/Layout";
 import About from "./pages/About";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 import Katran from "./pages/Katran";
 import Contact from "./pages/Contact";
 import Home from "./pages/Home";
@@ -49,6 +51,8 @@ function Router() {
           <Route path="/katran" component={Katran} />
           <Route path="/about" component={About} />
           <Route path="/contact" component={Contact} />
+          <Route path="/blog" component={Blog} />
+          <Route path="/blog/:slug">{(params) => <BlogPost slug={params.slug} />}</Route>
           <Route path="/privacy">{() => <Legal doc="privacy" />}</Route>
           <Route path="/terms">{() => <Legal doc="terms" />}</Route>
           <Route path="/refunds">{() => <Legal doc="refunds" />}</Route>

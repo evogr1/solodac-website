@@ -62,6 +62,8 @@ export type Service = {
   includes: string[];
   /** The matching option in the contact form's "What do you need?" list. */
   enquiry: string;
+  /** A blog post that helps someone weighing this service. */
+  guide?: { label: string; href: string };
 };
 
 export const services: Service[] = [
@@ -72,6 +74,7 @@ export const services: Service[] = [
     body: "We pick the niche with real data, write the scripts, voice them, edit them and package them. We have run long-form channels across finance, history, travel and documentary formats, faceless and on-camera. You get a channel that posts on time and gets watched.",
     includes: ["Niche and competitor research", "Scripts and voiceover", "Long-form and Shorts editing", "Thumbnails and titles", "Upload, SEO and analytics"],
     enquiry: "YouTube channel",
+    guide: { label: "Hiring a YouTube agency? Read our seven checks first.", href: "/blog/how-to-choose-a-youtube-growth-agency" },
   },
   {
     id: "instagram",

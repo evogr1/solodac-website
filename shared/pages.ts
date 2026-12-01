@@ -10,6 +10,10 @@ export type PageMeta = {
   description: string;
   /** Path of the 1200x630 preview image in client/public. */
   image: string;
+  /** Alt text for the preview image. Defaults to the title. */
+  imageAlt?: string;
+  /** Open Graph type. Defaults to "website". */
+  ogType?: "website" | "article";
 };
 
 export const pages: PageMeta[] = [
@@ -54,6 +58,20 @@ export const pages: PageMeta[] = [
     title: "Book a YouTube & Instagram Growth Call | SoloDac",
     description: "Tell us about your page, channel or brand. We reply within one working day with a time for a call.",
     image: "/og.png",
+  },
+  {
+    path: "/blog",
+    title: "Blog: YouTube and Instagram Growth Guides | SoloDac",
+    description: "Plain guides from SoloDac on growing YouTube channels and Instagram pages, and on hiring help to do it.",
+    image: "/og.png",
+  },
+  {
+    path: "/blog/how-to-choose-a-youtube-growth-agency",
+    title: "How to Choose a YouTube Growth Agency: 7 Checks | SoloDac",
+    description: "Seven checks before you hire a YouTube growth agency: how it gets views, channel access, proof of work, reporting, who owns what and how to exit.",
+    image: "/og/how-to-choose-a-youtube-growth-agency.png",
+    imageAlt: "Text card reading How to choose a YouTube growth agency, 7 checks before you sign",
+    ogType: "article",
   },
   { path: "/privacy", title: "Privacy policy | SoloDac", description: "How SoloDac collects, uses and protects your personal information when you use solodac.com, hire us or join the Katran waitlist.", image: "/og.png" },
   { path: "/terms", title: "Terms of service | SoloDac", description: "The terms for using solodac.com, hiring SoloDac for services and using Katran, our editing software.", image: "/og.png" },
