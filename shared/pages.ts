@@ -26,7 +26,7 @@ export const pages: PageMeta[] = [
   {
     path: "/work",
     title: "YouTube & Instagram Pages We Built and Run | SoloDac",
-    description: "Successful Arcs, Archive of CEOs, Krefion, Lucre, Indian Pragati and Bourse India. Pages SoloDac built and still runs, with their followers and their million-view reels.",
+    description: "Successful Arcs, Archive of CEOs, Krefion, Lucre, Indian Pragati and Bourse India. Pages SoloDac built and still runs, with followers and million-view reels.",
     image: "/og.png",
   },
   {
@@ -44,7 +44,7 @@ export const pages: PageMeta[] = [
   {
     path: "/katran",
     title: "Katran by SoloDac | The editor our own pages use every day",
-    description: "Katran finds ideas that work in your niche, makes reels in your style and posts them to Instagram and YouTube Shorts. Our own pages use it every day. Free pilot for creators.",
+    description: "Katran finds ideas that work in your niche, makes reels in your style and posts them to Instagram and YouTube Shorts. Free pilot for creators.",
     image: "/og.png",
   },
   {
