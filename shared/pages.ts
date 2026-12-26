@@ -49,7 +49,7 @@ export const pages: PageMeta[] = [
   },
   {
     path: "/about",
-    title: "About | SoloDac",
+    title: "About SoloDac | Media Company in Indore",
     description: "SoloDac is a media company that grows pages, channels and brands. Corporate office in Indore, regional offices in Chandigarh and Noida. We're hiring.",
     image: "/og.png",
   },
